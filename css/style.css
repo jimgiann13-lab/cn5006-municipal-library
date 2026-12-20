@@ -1,0 +1,416 @@
+:root {
+    /* Σταθερά σκούρα φόντα */
+    --bg-main: #141426;
+    --bg-surface: #1E1E36;
+    --bg-surface-alt: #19192E;
+    --text-main: #F3F3FA;
+    --text-muted: #B0ADC9;
+
+    /* Κορεσμένα Miami / Vice City accents */
+    --miami-pink: #FF5FA2;
+    --miami-pink-hover: #FF85B8;
+    --miami-orange: #FF8A3D;
+    --miami-cream: #FFE9A8;
+    --miami-teal: #27D3C3;
+    --miami-purple: #8F6BFF;
+    --miami-gradient: linear-gradient(135deg, #FF5FA2 0%, #FF8A3D 55%, #FFD166 100%);
+
+    /* Συμβατότητα με υπάρχουσες μεταβλητές */
+    --bl-black: #0E0E1D;
+    --bl-red: #FF5FA2;
+    --bl-stone: #19192E;
+    --bl-border: rgba(255, 255, 255, 0.12);
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text-main);
+    background-color: var(--bg-main);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4, .navbar-brand {
+    font-family: 'Merriweather', Georgia, serif;
+}
+
+main {
+    flex: 1;
+}
+
+.text-muted,
+.text-secondary {
+    color: var(--text-muted) !important;
+}
+
+/* Navbar */
+.bl-navbar {
+    background-color: rgba(14, 14, 29, 0.96);
+    border-bottom: 1px solid var(--bl-border);
+    backdrop-filter: blur(8px);
+}
+
+.bl-navbar .nav-link:hover {
+    color: var(--miami-teal) !important;
+}
+
+.bl-brand-badge {
+    display: inline-block;
+    background: var(--miami-gradient);
+    color: #141426;
+    font-weight: 800;
+    padding: 4px 11px;
+    margin-right: 10px;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    border-radius: 8px;
+}
+
+/* Επιλογέας Γλώσσας (GR | EN) */
+.lang-switch a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 2px 5px;
+    transition: color 0.2s ease;
+}
+
+.lang-switch a:hover,
+.lang-switch a.active-lang {
+    color: var(--miami-teal);
+}
+
+/* Κουμπιά Pill */
+.btn-bl-primary {
+    background-color: var(--miami-pink);
+    border: 1px solid var(--miami-pink);
+    color: #141426;
+    font-weight: 700;
+    border-radius: 50px;
+    box-shadow: 0 0 22px rgba(255, 95, 162, 0.40);
+    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-bl-primary:hover {
+    background-color: var(--miami-pink-hover);
+    border-color: var(--miami-pink-hover);
+    color: #141426;
+    box-shadow: 0 0 28px rgba(255, 95, 162, 0.60);
+    transform: translateY(-1px);
+}
+
+.btn-bl-outline {
+    background-color: rgba(14, 14, 29, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    color: #FFFFFF;
+    font-weight: 600;
+    border-radius: 50px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-bl-outline:hover {
+    background-color: rgba(39, 211, 195, 0.12);
+    border-color: var(--miami-teal);
+    color: var(--miami-teal);
+    box-shadow: 0 0 18px rgba(39, 211, 195, 0.28);
+}
+
+/* Hero Section με ζεστή radial λάμψη ηλιοβασιλέματος δεξιά */
+.hero-section {
+    background:
+            linear-gradient(90deg, rgba(12, 12, 20, 0.92) 0%, rgba(12, 12, 20, 0.65) 50%, rgba(12, 12, 20, 0.10) 100%),
+            radial-gradient(ellipse at 85% 80%, rgba(255, 95, 162, 0.40) 0%, rgba(255, 138, 61, 0.22) 35%, transparent 65%),
+            url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=85') center/cover no-repeat;
+    color: #FFFFFF;
+    padding: 110px 0;
+    border-bottom: 1px solid var(--bl-border);
+}
+
+.hero-section h1 {
+    background: linear-gradient(90deg, #FFE9A8 0%, #FF8A3D 60%, #FF5FA2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.50));
+}
+
+/* Εναλλασσόμενες ενότητες */
+.section-stone {
+    background-color: var(--bg-surface-alt);
+}
+
+.section-title {
+    border-left: 4px solid transparent;
+    border-image: linear-gradient(180deg, #FF5FA2, #FF8A3D) 1;
+    padding-left: 14px;
+    font-weight: 700;
+    color: var(--miami-cream);
+}
+
+/* Κάρτες ενεργειών */
+.bl-card {
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    border: 1px solid var(--bl-border);
+    border-radius: 18px;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bl-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(39, 211, 195, 0.50);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+.bl-tag {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    color: var(--miami-teal);
+    margin-bottom: 6px;
+}
+
+/* Κουτί στατιστικών στο "Ποιοι είμαστε" */
+#about .bg-white {
+    background-color: var(--bg-surface) !important;
+    color: var(--text-main);
+    border-radius: 18px;
+    border: 1px solid var(--bl-border) !important;
+}
+
+#about h2,
+#about h5 {
+    color: var(--miami-cream);
+}
+
+#about .border-bottom {
+    border-color: var(--bl-border) !important;
+}
+
+/* Ενότητα Εκδηλώσεων (What's on) */
+.whats-on-section {
+    background-color: #16162A;
+    color: var(--text-main);
+    border-top: 1px solid var(--bl-border);
+    border-bottom: 1px solid var(--bl-border);
+}
+
+.whats-on-section h2,
+.whats-on-section h3 {
+    color: var(--miami-cream);
+}
+
+.category-pill {
+    border: 2px solid transparent;
+    border-radius: 50px;
+    padding: 8px 20px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #141426;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.category-pill:hover {
+    transform: translateY(-2px);
+}
+
+.category-pill.active {
+    border-color: #FFFFFF;
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.35);
+}
+
+/* Εναρμονισμένη Vice City γκάμα στα pills */
+.pill-all      { background-color: #E8E6F2; }
+.pill-culture  { background-color: #FF5FA2; }
+.pill-business { background-color: #FF8A3D; }
+.pill-research { background-color: #27D3C3; }
+.pill-family   { background-color: #8F6BFF; }
+.pill-schools  { background-color: #FFD166; }
+
+.whats-on-select {
+    background-color: #23233F;
+    color: #FFFFFF;
+    border: 1px solid var(--bl-border);
+    border-radius: 50px;
+    padding: 10px 18px;
+}
+
+.whats-on-select:focus {
+    background-color: #23233F;
+    color: #FFFFFF;
+    border-color: var(--miami-teal);
+    box-shadow: none;
+}
+
+.whats-on-search {
+    background-color: #23233F;
+    color: #FFFFFF;
+    border: 1px solid var(--bl-border);
+    border-radius: 50px;
+    padding: 12px 22px;
+}
+
+.whats-on-search::placeholder {
+    color: var(--text-muted);
+}
+
+.whats-on-search:focus {
+    background-color: #282848;
+    color: #FFFFFF;
+    border-color: var(--miami-teal);
+    box-shadow: none;
+}
+
+.whats-on-btn,
+#events-search-btn {
+    background-color: var(--miami-pink) !important;
+    color: #141426 !important;
+    border: none !important;
+    border-radius: 50px !important;
+    padding: 12px 26px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 0 18px rgba(255, 95, 162, 0.35);
+}
+
+.whats-on-btn:hover,
+#events-search-btn:hover {
+    background-color: var(--miami-pink-hover) !important;
+    color: #141426 !important;
+    box-shadow: 0 0 24px rgba(255, 95, 162, 0.55);
+}
+
+.event-card {
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    border: 1px solid var(--bl-border);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(39, 211, 195, 0.50);
+}
+
+.event-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #141426;
+}
+
+/* Χάρτης */
+#library-map {
+    height: 380px;
+    width: 100%;
+    border: 1px solid var(--bl-border);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-content {
+    color: #141426;
+}
+
+/* Ενότητα Επικοινωνίας */
+.contact-hero-section {
+    background: linear-gradient(rgba(14, 14, 22, 0.80), rgba(14, 14, 22, 0.90)),
+    url('https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+    color: #FFFFFF;
+    padding: 80px 0 90px;
+}
+
+.contact-email-title {
+    font-family: 'Merriweather', Georgia, serif;
+    font-size: clamp(1.8rem, 5.5vw, 4.6rem);
+    font-weight: 700;
+    color: var(--miami-cream);
+    text-decoration: none;
+    display: block;
+    line-height: 1.15;
+    word-break: break-word;
+    margin-bottom: 45px;
+    transition: color 0.2s ease;
+}
+
+.contact-email-title:hover {
+    color: var(--miami-teal);
+}
+
+.contact-col-title {
+    font-family: 'Merriweather', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--miami-cream);
+    margin-bottom: 18px;
+}
+
+.contact-input {
+    background-color: rgba(20, 20, 38, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 14px;
+    color: #FFFFFF;
+    padding: 11px 16px;
+    font-size: 0.95rem;
+}
+
+.contact-input::placeholder {
+    color: rgba(255, 255, 255, 0.68);
+}
+
+.contact-input:focus {
+    background-color: rgba(20, 20, 38, 0.85);
+    border-color: var(--miami-teal);
+    color: #FFFFFF;
+    box-shadow: none;
+}
+
+.contact-submit-btn {
+    background-color: var(--miami-pink);
+    color: #141426;
+    border: none;
+    border-radius: 50px;
+    padding: 11px 34px;
+    font-weight: 700;
+    box-shadow: 0 0 22px rgba(255, 95, 162, 0.40);
+    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.contact-submit-btn:hover {
+    background-color: var(--miami-pink-hover);
+    color: #141426;
+    box-shadow: 0 0 28px rgba(255, 95, 162, 0.60);
+    transform: translateY(-1px);
+}
+
+.social-circle-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.social-circle-btn:hover {
+    background-color: var(--miami-teal);
+    border-color: var(--miami-teal);
+    color: #141426;
+    transform: translateY(-2px);
+}
