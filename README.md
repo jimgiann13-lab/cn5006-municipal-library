@@ -1,23 +1,23 @@
-# Municipal Library Web Application (CN5006 - Part A)
+# Διαδικτυακή Εφαρμογή Δημοτικής Βιβλιοθήκης (CN5006 - Μέρος Α)
 
-**Student:** Dimitrios Marios Giannitsis  
-**Student ID:** 3233705  
+**Φοιτητής:** Δημήτριος Μάριος Γιαννίτσης  
+**Κωδικός Φοιτητή (UEL ID):** 3233705  
 
-## Overview
-A responsive, bilingual (GR/EN) web application for a Municipal Library built with PHP, MySQL/MariaDB, HTML5, CSS3, and JavaScript. Part A implements the public informational website, database schema, secure user authentication, and Role-Based Access Control (RBAC).
+## Περιγραφή
+Δίγλωσση (GR/EN) και responsive διαδικτυακή εφαρμογή για Δημοτική Βιβλιοθήκη, αναπτυγμένη με PHP, MySQL/MariaDB, HTML5, CSS3 και JavaScript. Το Μέρος Α υλοποιεί τη δημόσια ενημερωτική ιστοσελίδα, τη σχεσιακή βάση δεδομένων, την ασφαλή εγγραφή και σύνδεση χρηστών, καθώς και τον έλεγχο πρόσβασης βάσει ρόλων (RBAC).
 
-## Key Features
-- **Public Homepage (`index.php`):** Library information, bilingual support (GR/EN), filterable events (`js/events.js`), contact form, and an interactive Leaflet.js map (`js/map.js`).
-- **Database (`database/municipal_library.sql`):** 6 relational tables (`roles`, `users`, `books`, `reservations`, `loans`, `registration_codes`) connected via PDO and prepared statements (`classes/Database.php`).
-- **Registration & Security (`register.php`, `login.php`):** Client-side and server-side validation, single-use registration codes bound to specific emails and roles, and salted password hashing (`password_hash()` / `password_verify()`).
-- **Role-Based Access Control (RBAC):** Separate dashboards and protected pages for **Members** (`member_page.php`) and **Librarians** (`librarian_page.php`) with `HTTP 403 Forbidden` protection against unauthorized access.
+## Βασικές Λειτουργίες
+- **Δημόσια Αρχική Σελίδα (`index.php`):** Πληροφορίες για τη βιβλιοθήκη, εναλλαγή γλώσσας (GR/EN), εκδηλώσεις με φιλτράρισμα (`js/events.js`), φόρμα επικοινωνίας και διαδραστικός χάρτης τοποθεσίας με Leaflet.js (`js/map.js`).
+- **Βάση Δεδομένων (`database/municipal_library.sql`):** 6 σχεσιακοί πίνακες (`roles`, `users`, `books`, `reservations`, `loans`, `registration_codes`) με σύνδεση μέσω PDO και prepared statements (`classes/Database.php`) για προστασία από SQL Injection.
+- **Εγγραφή & Ασφάλεια (`register.php`, `login.php`):** Έλεγχος εγκυρότητας σε client-side (`js/validation.js`) και server-side επίπεδο, κωδικοί εγγραφής μίας χρήσης δεσμευμένοι σε συγκεκριμένο email και ρόλο, και ασφαλής κρυπτογράφηση κωδικών πρόσβασης με `password_hash()` και `password_verify()`.
+- **Έλεγχος Πρόσβασης Βάσει Ρόλων (RBAC):** Προσαρμοσμένος πίνακας ελέγχου (`dashboard.php`) και προστατευμένες σελίδες για **Μέλη** (`member_page.php`) και **Βιβλιοθηκονόμους** (`librarian_page.php`), με επιστροφή σφάλματος `HTTP 403 Forbidden` σε μη εξουσιοδοτημένη πρόσβαση.
 
-## Local Setup
-1. Place the project folder in your local PHP server root (e.g., ServBay).
-2. Create a database named `municipal_library` in phpMyAdmin and import `database/municipal_library.sql`.
-3. Update database credentials in `classes/Database.php` if needed.
-4. Open the application in your browser.
+## Τοπική Εγκατάσταση
+1. Τοποθετήστε τον φάκελο του project στον τοπικό server PHP (π.χ. ServBay).
+2. Δημιουργήστε μια βάση δεδομένων με όνομα `municipal_library` στο phpMyAdmin και κάντε εισαγωγή (Import) το αρχείο `database/municipal_library.sql`.
+3. Ενημερώστε, αν χρειάζεται, τα στοιχεία σύνδεσης της βάσης στο αρχείο `classes/Database.php`.
+4. Ανοίξτε την εφαρμογή στον browser.
 
-## Demo Registration Codes
-- **Member:** `MEMB-2026-002` (Email: `demo.member@test.gr`)
-- **Librarian:** `LIBR-2026-002` (Email: `demo.librarian@test.gr`)
+## Δοκιμαστικοί Κωδικοί Εγγραφής
+- **Μέλος (Member):** `MEMB-2026-002` (Email: `demo.member@test.gr`)
+- **Βιβλιοθηκονόμος (Librarian):** `LIBR
