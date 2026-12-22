@@ -20,4 +20,4 @@
 
 ## Δοκιμαστικοί Κωδικοί Εγγραφής
 - **Μέλος (Member):** `MEMB-2026-002` (Email: `demo.member@test.gr`)
-- **Βιβλιοθηκονόμος (Librarian):** `LIBR
+- **Βιβλιοθηκονόμος (Librarian):** `LIBR-2026-002` (Email: `demo.librarian@test.gr`)
